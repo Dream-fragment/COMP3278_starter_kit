@@ -40,7 +40,7 @@ FEATURES = [
         description="Check your bookings for today or tomorrow and plan your next meal.",
         fields=[
             Field("booking_date", "Date",
-                  options_sql="SELECT DATE('now', 'localtime'), 'Today' UNION ALL SELECT DATE('now', 'localtime', '+1 day'), 'Tomorrow'"),
+                  options_sql="SELECT DATE('now'), 'Today' UNION ALL SELECT DATE('now', '+1 day'), 'Tomorrow'"),
         ],
         button="Show",
         sql="""
@@ -63,7 +63,7 @@ FEATURES = [
             Field("restaurant_name", "Restaurant",
                   options_sql="SELECT restaurant_name, restaurant_name || ' (' || cuisine_type || ')' FROM Restaurant ORDER BY restaurant_name"),
             Field("booking_date", "Date",
-                  options_sql="SELECT DATE('now', 'localtime'), 'Today' UNION ALL SELECT DATE('now', 'localtime', '+1 day'), 'Tomorrow'"),
+                  options_sql="SELECT DATE('now'), 'Today' UNION ALL SELECT DATE('now', '+1 day'), 'Tomorrow'"),
             Field("start_time", "Start time",
                   options_sql="SELECT '18:00', '18:00' UNION ALL SELECT '18:30', '18:30' UNION ALL SELECT '19:00', '19:00' UNION ALL SELECT '19:30', '19:30' UNION ALL SELECT '20:00', '20:00' UNION ALL SELECT '20:30', '20:30'"),
             Field("end_time", "End time",
@@ -93,7 +93,7 @@ FEATURES = [
             Field("restaurant_name", "Restaurant",
                   options_sql="SELECT restaurant_name, restaurant_name || ' (' || cuisine_type || ')' FROM Restaurant ORDER BY restaurant_name"),
             Field("booking_date", "Date",
-                  options_sql="SELECT DATE('now', 'localtime'), 'Today' UNION ALL SELECT DATE('now', 'localtime', '+1 day'), 'Tomorrow'"),
+                  options_sql="SELECT DATE('now'), 'Today' UNION ALL SELECT DATE('now', '+1 day'), 'Tomorrow'"),
         ],
         button="Show",
         sql="""
