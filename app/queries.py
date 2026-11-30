@@ -1,45 +1,7 @@
-# =======================================================================
-#  queries.py  —  ALL the SQL of your app lives in this file
-# =======================================================================
-#
-#  Each Feature(...) below becomes one page of your app. A feature answers
-#  one question a user has, with one SQL query (SELECT ...):
-#
-#      Feature(
-#          title="A member's loans",               # name in the menu
-#          description="Books one member borrowed",# one sentence (optional)
-#          fields=[                                # boxes the user fills in (optional)
-#              Field("member_id", "Member",
-#                    options_sql="SELECT member_id, name FROM members"),
-#          ],
-#          button="Show loans",                    # text on the button (optional)
-#          sql="""
-#              SELECT b.title, l.loan_date
-#              FROM loans AS l
-#              JOIN books AS b ON b.book_id = l.book_id
-#              WHERE l.member_id = :member_id
-#          """,
-#      ),
-#
-#  Rules
-#    * One Feature = exactly ONE query. The app only reads data: it never
-#      adds, changes or deletes rows (all data comes from seed.sql).
-#    * Write :name in the SQL wherever a value typed by the user goes,
-#      and add a Field("name", ...) with the same name.
-#    * Field types: "text" (default), "number", "date", "textarea".
-#      options_sql="SELECT value, label FROM ..." turns a box into a drop-down.
-#      required=False lets the user leave a box empty (the SQL gets NULL).
-#    * Save this file and refresh the browser: no restart needed.
-#
-# =======================================================================
 from kit import Feature, Field
 
-APP_NAME = "TableGo"   # the name shown at the top of every page
+APP_NAME = "TableGo"
 FEATURES = [
-
-    # ------------------------------------------------------------------
-    # Feature 1 — All available restaurants
-    # ------------------------------------------------------------------
     Feature(
         title="All Restaurants",
         description="View every restaurant available in the app.",
@@ -51,10 +13,6 @@ FEATURES = [
             ORDER BY restaurant_name
         """,
     ),
-
-    # ------------------------------------------------------------------
-    # Feature 2 — Filter restaurants by cuisine type or location
-    # ------------------------------------------------------------------
     Feature(
         title="Search Restaurants",
         description="Filter restaurants by cuisine type or location (or both).",
@@ -77,10 +35,6 @@ FEATURES = [
             ORDER BY restaurant_name
         """,
     ),
-
-    # ------------------------------------------------------------------
-    # Feature 3 — Alice Wong's bookings for today or tomorrow
-    # ------------------------------------------------------------------
     Feature(
         title="Your Bookings",
         description="Check your bookings for today or tomorrow and plan your next meal.",
@@ -102,11 +56,6 @@ FEATURES = [
             ORDER BY b.start_time
         """,
     ),
-
-    # ------------------------------------------------------------------
-    # Feature 4 — Available tables with date/time picker (today/tomorrow)
-    #             (advanced: NOT IN subquery with interval-overlap check)
-    # ------------------------------------------------------------------
     Feature(
         title="Available Tables",
         description="Find which tables are free at a restaurant today or tomorrow.",
@@ -137,11 +86,6 @@ FEATURES = [
             ORDER BY t.table_no
         """,
     ),
-
-    # ------------------------------------------------------------------
-    # Feature 5 — Restaurant's daily bookings for today or tomorrow
-    #             (advanced: date-filtered JOIN)
-    # ------------------------------------------------------------------
     Feature(
         title="Daily Bookings",
         description="See all bookings and customer details for a restaurant today or tomorrow.",
@@ -166,11 +110,6 @@ FEATURES = [
             ORDER BY b.start_time
         """,
     ),
-
-    # ------------------------------------------------------------------
-    # Feature 6 — Average dish price per restaurant
-    #             (advanced: GROUP BY with aggregate)
-    # ------------------------------------------------------------------
     Feature(
         title="Average Dish Price",
         description="Show the average price of dishes for each restaurant.",
@@ -183,11 +122,6 @@ FEATURES = [
             ORDER BY AVG(d.price) DESC
         """,
     ),
-
-    # ------------------------------------------------------------------
-    # Feature 7 — Restaurants with average rating higher than 4.5
-    #             (advanced: GROUP BY with HAVING)
-    # ------------------------------------------------------------------
     Feature(
         title="Top-Rated Restaurants",
         description="Restaurants whose average customer rating is higher than 4.5.",
@@ -201,11 +135,6 @@ FEATURES = [
             ORDER BY AVG(rv.rating) DESC
         """,
     ),
-
-    # ------------------------------------------------------------------
-    # Feature 8 — Full menu of a specific restaurant
-    #             (advanced: JOIN with input parameter)
-    # ------------------------------------------------------------------
     Feature(
         title="Restaurant Menu",
         description="Browse the full menu with prices for a specific restaurant.",

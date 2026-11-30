@@ -1,13 +1,3 @@
--- =====================================================================
---  seed.sql  —  fills your tables with sample data
--- =====================================================================
---  Replace this with realistic data for YOUR tables
---  (at least 10 rows in each table; small fixed lists may have fewer).
---
---  Order matters: insert the rows a FOREIGN KEY points to first.
--- =====================================================================
-
--- ------------------------------------------------------------------  Customer  (10 rows)
 INSERT INTO Customer (customer_id, name, phone) VALUES
     (1, 'Alice Wong',   '6123-4567'),
     (2, 'Bob Chan',     '6234-5678'),
@@ -20,7 +10,6 @@ INSERT INTO Customer (customer_id, name, phone) VALUES
     (9, 'Ivy Ng',       '6901-2345'),
     (10, 'Jack Fung',   '6012-3456');
 
--- ------------------------------------------------------------------  Restaurant  (11 rows)
 INSERT INTO Restaurant (restaurant_name, location, cuisine_type) VALUES
     ('Golden Dragon',  'Central',       'Chinese'),
     ('Sakura House',   'Causeway Bay',  'Japanese'),
@@ -34,7 +23,6 @@ INSERT INTO Restaurant (restaurant_name, location, cuisine_type) VALUES
     ('Tokyo Ramen',    'Kowloon',       'Japanese'),
     ('Roma Garden',    'Central',       'Italian');
 
--- ------------------------------------------------------------------  Table  (27 rows, 2-4 per restaurant)
 INSERT INTO "Table" (restaurant_name, table_no, capacity) VALUES
     ('Golden Dragon',  1, 2),
     ('Golden Dragon',  2, 4),
@@ -64,79 +52,64 @@ INSERT INTO "Table" (restaurant_name, table_no, capacity) VALUES
     ('Roma Garden',    1, 4),
     ('Roma Garden',    2, 6);
 
--- ------------------------------------------------------------------  Dish  (55 rows, 5 per restaurant)
 INSERT INTO Dish (restaurant_name, dish_name, price) VALUES
-    -- Golden Dragon
     ('Golden Dragon',  'Sweet and Sour Pork',  88.0),
     ('Golden Dragon',  'Dim Sum Platter',     128.0),
     ('Golden Dragon',  'Peking Duck',         188.0),
     ('Golden Dragon',  'Fried Rice',           68.0),
     ('Golden Dragon',  'Spring Rolls',         48.0),
-    -- Sakura House
     ('Sakura House',   'Sashimi Set',         168.0),
     ('Sakura House',   'Tempura Platter',     128.0),
     ('Sakura House',   'Ramen',                98.0),
     ('Sakura House',   'California Roll',      78.0),
     ('Sakura House',   'Miso Soup',            48.0),
-    -- Pizza Paradise
     ('Pizza Paradise', 'Margherita Pizza',     98.0),
     ('Pizza Paradise', 'Spaghetti Carbonara', 118.0),
     ('Pizza Paradise', 'Caesar Salad',         68.0),
     ('Pizza Paradise', 'Tiramisu',             58.0),
     ('Pizza Paradise', 'Garlic Bread',         38.0),
-    -- Spice Garden
     ('Spice Garden',   'Chicken Curry',        88.0),
     ('Spice Garden',   'Naan Bread',           28.0),
     ('Spice Garden',   'Biryani Rice',        108.0),
     ('Spice Garden',   'Samosa (3 pcs)',       38.0),
     ('Spice Garden',   'Mango Lassi',          28.0),
-    -- Seoul Kitchen
     ('Seoul Kitchen',  'Korean BBQ Set',      168.0),
     ('Seoul Kitchen',  'Kimchi Jjigae',        88.0),
     ('Seoul Kitchen',  'Bibimbap',             78.0),
     ('Seoul Kitchen',  'Japchae',              68.0),
     ('Seoul Kitchen',  'Tteokbokki',           48.0),
-    -- Le Bistro
     ('Le Bistro',      'Steak Frites',        158.0),
     ('Le Bistro',      'Escargots',            98.0),
     ('Le Bistro',      'French Onion Soup',    68.0),
     ('Le Bistro',      'Crème Brûlée',         48.0),
     ('Le Bistro',      'Baguette',             18.0),
-    -- Thai Orchid
     ('Thai Orchid',    'Pad Thai',             88.0),
     ('Thai Orchid',    'Green Curry',          98.0),
     ('Thai Orchid',    'Tom Yum Soup',         78.0),
     ('Thai Orchid',    'Spring Rolls',         48.0),
     ('Thai Orchid',    'Mango Sticky Rice',    38.0),
-    -- El Mariachi
     ('El Mariachi',    'Tacos',                68.0),
     ('El Mariachi',    'Burrito',              88.0),
     ('El Mariachi',    'Nachos',               58.0),
     ('El Mariachi',    'Quesadilla',           78.0),
     ('El Mariachi',    'Churros',              38.0),
-    -- Dragon Pearl
     ('Dragon Pearl',   'Dim Sum Platter',      108.0),
     ('Dragon Pearl',   'Peking Duck',          168.0),
     ('Dragon Pearl',   'Wonton Noodles',        68.0),
     ('Dragon Pearl',   'Char Siu BBQ',          88.0),
     ('Dragon Pearl',   'Egg Tart',              28.0),
-    -- Tokyo Ramen
     ('Tokyo Ramen',    'Tonkotsu Ramen',        98.0),
     ('Tokyo Ramen',    'Miso Ramen',            88.0),
     ('Tokyo Ramen',    'Shoyu Ramen',           88.0),
     ('Tokyo Ramen',    'Gyoza',                 58.0),
     ('Tokyo Ramen',    'Edamame',               28.0),
-    -- Roma Garden
     ('Roma Garden',    'Spaghetti Bolognese',  118.0),
     ('Roma Garden',    'Risotto',              128.0),
     ('Roma Garden',    'Bruschetta',            48.0),
     ('Roma Garden',    'Panna Cotta',           58.0),
     ('Roma Garden',    'Espresso',              28.0);
 
--- ------------------------------------------------------------------  Booking  (20 rows, all for today or tomorrow)
--- Using dynamic dates so the app always shows live data
 INSERT INTO Booking (booking_id, booking_date, start_time, end_time, customer_id, restaurant_name, table_no) VALUES
-    -- ── Today ──────────────────────────────────────────────────
     (1,  DATE('now', 'localtime'),       '18:00', '20:00', 1, 'Golden Dragon',  2),
     (2,  DATE('now', 'localtime'),       '18:30', '20:30', 2, 'Sakura House',   2),
     (3,  DATE('now', 'localtime'),       '19:00', '21:00', 3, 'Pizza Paradise', 3),
@@ -147,7 +120,6 @@ INSERT INTO Booking (booking_id, booking_date, start_time, end_time, customer_id
     (8,  DATE('now', 'localtime'),       '19:00', '21:00', 5, 'Thai Orchid',    1),
     (9,  DATE('now', 'localtime'),       '18:30', '20:30', 8, 'Tokyo Ramen',    1),
     (10, DATE('now', 'localtime'),       '12:00', '13:30', 10, 'Dragon Pearl',   2),
-    -- ── Tomorrow ───────────────────────────────────────────────
     (11, DATE('now', 'localtime', '+1 day'), '12:00', '13:30', 7,  'Sakura House',   1),
     (12, DATE('now', 'localtime', '+1 day'), '18:00', '20:00', 8,  'Golden Dragon',  3),
     (13, DATE('now', 'localtime', '+1 day'), '18:30', '20:30', 9,  'Pizza Paradise', 1),
@@ -159,9 +131,6 @@ INSERT INTO Booking (booking_id, booking_date, start_time, end_time, customer_id
     (19, DATE('now', 'localtime', '+1 day'), '18:00', '20:00', 7,  'Dragon Pearl',   1),
     (20, DATE('now', 'localtime', '+1 day'), '19:00', '21:00', 9,  'Roma Garden',    2);
 
--- ------------------------------------------------------------------  Review  (24 rows)
--- Ratings: Golden Dragon → avg 4.67, Sakura House → 4.67, Pizza Paradise → 4.0,
---          Spice Garden → 5.0, Seoul Kitchen → 4.5
 INSERT INTO Review (review_id, rating, customer_id, restaurant_name) VALUES
     (1, 5, 1, 'Golden Dragon'),
     (2, 5, 2, 'Golden Dragon'),

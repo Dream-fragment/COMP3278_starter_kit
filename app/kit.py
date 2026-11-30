@@ -1,8 +1,3 @@
-"""
-The building blocks you use in queries.py: Feature and Field.
-
-You normally do NOT need to edit this file.
-"""
 import ast
 import importlib.util
 import re
@@ -62,8 +57,6 @@ class Feature:
         return textwrap.dedent(self.sql).strip().rstrip(";").strip()
 
 
-# ---------------------------------------------------------------- SQL helpers
-
 _COMMENTS = re.compile(r"--[^\n]*|/\*.*?\*/", re.S)
 
 
@@ -78,8 +71,6 @@ def param_names(sql):
 def uses_question_marks(sql):
     return "?" in without_strings(strip_comments(sql))
 
-
-# ---------------------------------------------------------------- loading queries.py
 
 @dataclass
 class Loaded:

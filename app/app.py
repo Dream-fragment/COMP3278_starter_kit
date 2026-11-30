@@ -1,19 +1,3 @@
-"""
-=======================================================================
- app.py  —  the BACKEND of your app
-=======================================================================
- You normally do NOT need to edit this file.
-
-   Your SQL ............ app/queries.py
-   Your database ....... database/app.db, which you build yourself from
-                         database/schema.sql and database/seed.sql
-                         (see README.md, section 3)
-   The page layouts .... app/templates/*.html  (changing them is optional)
-
- Start the app:  in a terminal in the kit folder, type  bash start_mac.command  (macOS)
-                or  start_windows.bat  (Windows)
-=======================================================================
-"""
 import argparse
 import re
 import socket
@@ -34,14 +18,13 @@ import kit
 app = Flask(__name__)
 app.config["TEMPLATES_AUTO_RELOAD"] = True
 
-MAX_RESULT_ROWS = 500    # rows shown as the result of a feature
+MAX_RESULT_ROWS = 500
 
 MYSQL_FUNCTIONS = ("SQLite names some functions differently from MySQL: use DATE('now', 'localtime') instead of "
                    "CURDATE(), DATETIME('now', 'localtime') instead of NOW(), STRFTIME('%Y', d) instead of YEAR(d), "
                    "JULIANDAY(a) - JULIANDAY(b) instead of DATEDIFF(a, b), and a || b instead of CONCAT(a, b).")
 REBUILD = "build the database again (README.md, section 3)"
 
-# (text in the error message, hint) - the first match wins.
 HINTS = [
     ("readonly database",
      "This app only runs queries (SELECT). It cannot add, change or delete data: put INSERT statements "
@@ -117,8 +100,6 @@ def queries_error():
     return render_template("queries_error.html", error=loaded().error), 500
 
 
-# ------------------------------------------------------------------ pages
-
 @app.route("/")
 def index():
     if loaded().error:
@@ -138,7 +119,6 @@ def feature_page(number):
 
     with closing(db.connect()) as conn:
         options, option_errors = load_options(conn, feature)
-        # A feature without input boxes runs straight away; otherwise it runs when the form is sent.
         should_run = not feature.fields or any(fld.name in values for fld in feature.fields)
         run = run_feature(conn, feature, values, options) if should_run else None
 
@@ -220,8 +200,6 @@ def run_feature(conn, feature, values, options):
 def not_found(_e):
     return render_template("not_found.html"), 404
 
-
-# ------------------------------------------------------------------ start-up
 
 def free_port(start):
     for port in range(start, start + 20):

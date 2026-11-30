@@ -1,11 +1,3 @@
-"""
-Everything that talks directly to the SQLite database file.
-
-The app does NOT create the database: you build database/app.db yourself
-with the sqlite3 command (see README.md, section 3). The app only connects to it.
-
-You normally do NOT need to edit this file.
-"""
 import re
 import sqlite3
 import time
